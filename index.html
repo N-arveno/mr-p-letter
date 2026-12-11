@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eee6d8">
+  <title>For Mr. P — A Letter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding&family=Nanum+Myeongjo:wght@400;700;800&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f2eadb;
+      --paper-light: #f8f2e8;
+      --ink: #44372c;
+      --muted: #8b7967;
+      --line: rgba(104, 82, 61, .18);
+      --accent: #765644;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 42px 18px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(255,255,255,.55), transparent 38%),
+        radial-gradient(ellipse at 85% 88%, rgba(135,105,74,.10), transparent 42%),
+        #d9cdbb;
+      font-family: "Nanum Myeongjo", serif;
+    }
+
+    .letter-wrap {
+      width: min(100%, 760px);
+      position: relative;
+    }
+
+    .paper {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(34px, 7vw, 76px) clamp(25px, 8vw, 88px);
+      min-height: 620px;
+      background:
+        linear-gradient(90deg, rgba(126, 94, 62, .035), transparent 12%, transparent 88%, rgba(126, 94, 62, .035)),
+        repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(120, 99, 76, .045) 32px),
+        var(--paper-light);
+      border: 1px solid rgba(105, 82, 59, .24);
+      box-shadow: 0 22px 65px rgba(55, 39, 25, .22), 0 2px 7px rgba(55, 39, 25, .12);
+    }
+
+    .paper::before, .paper::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset: 11px;
+      border: 1px solid rgba(126, 99, 70, .10);
+    }
+
+    .paper::after {
+      inset: 17px;
+      border-color: rgba(126, 99, 70, .055);
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 42px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font: 11px "Special Elite", "Nanum Myeongjo", serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .ornament {
+      text-align: center;
+      color: #9b8269;
+      font-size: 17px;
+      letter-spacing: .45em;
+      margin: 0 0 30px;
+    }
+
+    h1 {
+      margin: 0 0 30px;
+      text-align: center;
+      font-size: clamp(21px, 4vw, 27px);
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .intro {
+      margin: 0 auto;
+      max-width: 430px;
+      text-align: center;
+      color: #796958;
+      font-size: 14px;
+      line-height: 2;
+      word-break: keep-all;
+    }
+
+    .open-area {
+      display: flex;
+      justify-content: center;
+      margin-top: 42px;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid #8b725c;
+      background: transparent;
+      color: #594636;
+      padding: 14px 30px;
+      font: 15px "Nanum Myeongjo", serif;
+      letter-spacing: .12em;
+      cursor: pointer;
+      transition: background .25s ease, color .25s ease, transform .25s ease;
+    }
+
+    button:hover {
+      background: #6c5542;
+      color: #f8f2e8;
+      transform: translateY(-2px);
+    }
+
+    button:focus-visible {
+      outline: 2px solid #6c5542;
+      outline-offset: 4px;
+    }
+
+    .letter-content {
+      display: none;
+      max-width: 510px;
+      margin: 0 auto;
+      font-family: "Special Elite", "Nanum Gothic Coding", monospace;
+      font-size: clamp(13px, 2vw, 15px);
+      line-height: 2.25;
+      letter-spacing: .015em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .letter-content.visible { display: block; }
+
+    .letter-content p {
+      min-height: 1em;
+      margin: 0 0 19px;
+    }
+
+    .letter-content .salutation {
+      margin-bottom: 27px;
+      font-weight: 700;
+    }
+
+    .letter-content .signoff {
+      margin-top: 30px;
+      margin-bottom: 8px;
+    }
+
+    .letter-content .signature {
+      text-align: right;
+      margin-top: 5px;
+      font-weight: 700;
+    }
+
+    .cursor::after {
+      content: "▍";
+      display: inline-block;
+      margin-left: 2px;
+      color: #80634b;
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes blink { to { visibility: hidden; } }
+
+    .bottom-mark {
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: #9b8874;
+      font: 11px "Special Elite", "Nanum Myeongjo", serif;
+      letter-spacing: .18em;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 18px 12px; }
+      .paper { min-height: 560px; padding: 34px 25px; }
+      .topline { margin-bottom: 32px; font-size: 9px; }
+      .letter-content { line-height: 2.05; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="letter-wrap">
+    <article class="paper">
+      <div class="topline">
+        <span>Private Correspondence</span>
+        <span>Winter · 2026</span>
+      </div>
+
+      <div id="opening">
+        <p class="ornament">✦ &nbsp; ❦ &nbsp; ✦</p>
+        <h1>한 통의 편지</h1>
+        <p class="intro">
+          오래도록 전하고 싶었던 마음을<br>
+          이곳에 조심스레 담아두었습니다.
+        </p>
+        <div class="open-area">
+          <button id="openLetter" type="button">편지 확인하기</button>
+        </div>
+      </div>
+
+      <section id="letter" class="letter-content" aria-live="polite" aria-label="편지 내용">
+        <p class="salutation">사랑하는 Mr. P에게,</p>
+        <p>한 해의 끝자락에서, 다가올 당신의 새로운 계절을 위해 작은 선물을 준비했습니다.</p>
+        <p>앞으로 당신이 얼마나 많은 세상을 마주하게 될지, 어떤 사람들 사이에 서게 될지 나는 알 수 없어요. 하지만 그 모든 순간에 당신이 스스로를 믿을 수 있기를 바랍니다.</p>
+        <p>누군가의 시선 앞에서 자신을 작게 만들지 않기를, 낯선 자리에서도 당신의 이름을 당당히 내보일 수 있기를.</p>
+        <p>때로는 세상이 당신의 노력을 알아주지 않을 수도 있고, 스스로의 가능성을 의심하게 되는 날도 찾아오겠지요.</p>
+        <p>그런 날에도 부디 잊지 말아요.</p>
+        <p>당신이 걸어온 시간은 결코 헛되지 않았으며, 아직 세상에 보여주지 못한 당신의 가능성은 무척이나 많다는 것을.</p>
+        <p>당신이 세상에 남겨 갈 발자취는 누구보다 아름답게 피어날 것이고, 훗날 돌아본 시간 속에는 부끄러움 없는 이름이 쌓여 있을 것입니다. 그리고 한때 당신을 힘겹게 했던 모든 자리에는 마침내 빛나는 석 자의 이름만이 남기를 바랍니다.</p>
+        <p>나는 당신이 어떤 모습으로 피어나게 될지 기대하고 있습니다. 서두르지 않아도 괜찮습니다. 조금 늦게 도착해도, 잠시 길을 잃어도 괜찮습니다. 당신만의 속도로 당신의 계절을 살아가기를 바랍니다.</p>
+        <p>그리고 언젠가 당신이 바라던 곳에 도착했을 때, 그곳에 서 있는 자신의 이름을 마음껏 자랑스러워했으면 좋겠습니다.</p>
+        <p>당신의 이름이 불리는 모든 순간이 부끄러움보다 자부심으로 가득하기를.</p>
+        <p>당신이 내딛는 모든 걸음이 스스로를 향한 믿음으로 이어지기를.</p>
+        <p>나는 당신의 오늘뿐 아니라 아직 만나지 못한 내일의 모습까지 사랑하고 응원하고 싶습니다.</p>
+        <p>그러니 앞으로의 날들을 두려워하지 않았으면 합니다. 당신이 걸어갈 길 위에 언제나 당신을 믿는 사람이 있다는 것을 기억해 주세요.</p>
+        <p class="signoff">평생으로도 부족할 마음을 드리며,</p>
+        <p class="signature">당신의 모든 계절을 응원합니다.<br>언제나 당신의 편인 사람으로부터.</p>
+      </section>
+
+      <div class="bottom-mark">WITH WARMEST THOUGHTS</div>
+    </article>
+  </main>
+
+  <script>
+    const openButton = document.getElementById("openLetter");
+    const opening = document.getElementById("opening");
+    const letter = document.getElementById("letter");
+    const paragraphs = Array.from(letter.querySelectorAll("p"));
+
+    const originalText = paragraphs.map((paragraph) => paragraph.innerHTML);
+
+    function plainTextFromHTML(html) {
+      const temporary = document.createElement("div");
+      temporary.innerHTML = html;
+      return temporary.innerText;
+    }
+
+    openButton.addEventListener("click", async () => {
+      openButton.disabled = true;
+      opening.style.display = "none";
+      letter.classList.add("visible");
+
+      paragraphs.forEach((paragraph) => {
+        paragraph.textContent = "";
+      });
+
+      for (let p = 0; p < paragraphs.length; p++) {
+        const paragraph = paragraphs[p];
+        const text = plainTextFromHTML(originalText[p]);
+        paragraph.classList.add("cursor");
+
+        for (let i = 0; i < text.length; i++) {
+          paragraph.textContent += text[i];
+          await new Promise((resolve) => setTimeout(resolve, text[i] === " " ? 18 : 34));
+        }
+
+        paragraph.classList.remove("cursor");
+        await new Promise((resolve) => setTimeout(resolve, 220));
+      }
+    });
+  </script>
+</body>
+</html>
